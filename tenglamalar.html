@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenglamalar olami</title>
+<style>
+:root{--bg:#fff8ec;--ink:#2b2250;--p:#6c4cf1;--p2:#8e75ff;--y:#ffc233;--g:#2ecc9a;--r:#ff5d73;--b:#3aa8ff;--card:#fff;--soft:#f1ecff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff4dc,#f3ecff 55%,#e4f6ff);min-height:100vh;overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bg span{position:absolute;font-weight:800;opacity:.11;color:var(--p);animation:float linear infinite}
+@keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:14px 14px 60px}
+header{text-align:center;padding:18px 6px 6px}
+.mascot{width:78px;height:78px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe08a,var(--y));display:grid;place-items:center;font-size:44px;font-weight:900;color:var(--p);box-shadow:0 8px 0 #e0a010,0 14px 24px #0002;animation:bob 2.2s ease-in-out infinite;position:relative}
+.mascot:before,.mascot:after{content:"";position:absolute;top:18px;width:9px;height:9px;background:var(--ink);border-radius:50%;animation:blink 4s infinite}
+.mascot:before{left:21px}.mascot:after{right:21px}
+.mascot b{margin-top:16px;line-height:1}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+h1{margin:6px 0 2px;font-size:30px;letter-spacing:-.5px;background:linear-gradient(90deg,var(--p),var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;opacity:.7;font-size:14px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;margin:8px -4px 6px;background:linear-gradient(#fff8ecf0,#fff8ec00);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:0;padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #0001;cursor:pointer;transition:.2s}
+nav button.on{background:var(--p);color:#fff;transform:translateY(-2px);box-shadow:0 5px 0 #4a30c0}
+.panel{display:none;animation:fade .45s}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0000000d,0 12px 28px #6c4cf11a}
+h2{margin:0 0 6px;font-size:21px}
+p{line-height:1.5;margin:6px 0}
+.hint{font-size:13px;opacity:.7}
+.btn{border:0;border-radius:14px;padding:11px 16px;font-weight:800;font-size:14px;color:#fff;background:var(--p);box-shadow:0 4px 0 #4a30c0;cursor:pointer;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4a30c0}
+.btn.g{background:var(--g);box-shadow:0 4px 0 #1b9a73}
+.btn.r{background:var(--r);box-shadow:0 4px 0 #c93a50}
+.btn.y{background:var(--y);color:var(--ink);box-shadow:0 4px 0 #d99a10}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* scale */
+#scale{width:100%;max-width:440px;display:block;margin:0 auto}
+.bigEq{text-align:center;font-size:30px;font-weight:900;margin:2px 0;letter-spacing:1px}
+.bigEq i{font-style:normal;color:var(--y);text-shadow:0 2px 0 #d99a10}
+.msg{min-height:58px;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:15px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;transition:background .3s}
+.msg.bad{background:#ffe3e7;animation:shake .5s}
+.msg.ok{background:#d9f7ec}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.drop{animation:drop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+/* terms */
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.terms span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--soft)}
+/* type cards */
+.type{border-left:8px solid var(--c);}
+.type .top{display:flex;align-items:center;gap:12px}
+.type .eq{font-size:25px;font-weight:900;flex:1}
+.mys{width:54px;height:54px;border-radius:16px;background:var(--y);display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 4px 0 #d99a10;flex:0 0 auto;transition:.3s}
+.mys.spin{animation:spin .8s;background:var(--g);box-shadow:0 4px 0 #1b9a73;color:#fff}
+@keyframes spin{from{transform:rotateY(0) scale(.6)}to{transform:rotateY(360deg) scale(1)}}
+.rule{margin:10px 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fff);font-weight:700;font-size:14px}
+.steps{margin-top:8px}
+.step{display:flex;gap:10px;align-items:baseline;padding:8px 10px;margin:5px 0;border-radius:12px;background:#f8f6ff}
+.step .lab{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--p);flex:0 0 92px}
+.step .m{font-weight:800;font-size:17px;word-break:break-word}
+.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.6) translateX(-20px);opacity:0}}
+.onion{display:flex;justify-content:center;margin:6px 0}
+.onion div{border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+/* game */
+.hud{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--b));transition:width .5s}
+.q{font-size:32px;font-weight:900;text-align:center;margin:18px 0 10px}
+.ans{display:flex;gap:8px;align-items:center;justify-content:center}
+.ans span{font-size:28px;font-weight:900}
+.ans input{width:130px;font-size:28px;font-weight:900;text-align:center;padding:8px;border-radius:14px;border:3px solid var(--p2);outline:none;color:var(--ink)}
+.lv{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.lv button{border:2px solid var(--p2);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;color:var(--p);cursor:pointer}
+.lv button.on{background:var(--p);color:#fff}
+.res{text-align:center}
+.res .st{font-size:44px;letter-spacing:6px}
+.conf{position:fixed;top:-20px;font-size:22px;z-index:99;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg);opacity:.9}}
+footer{text-align:center;font-size:12px;opacity:.55;margin-top:26px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="wrap">
+<header>
+  <div class="mascot"><b>x</b></div>
+  <h1>Tenglamalar olami</h1>
+  <p class="sub">Noma'lumni topamiz — o'ynab, ko'rib, sezib! ✨</p>
+</header>
+
+<nav id="nav">
+  <button data-t="p1" class="on">⚖️ Tarozi</button>
+  <button data-t="p2">🧩 6 xil tur</button>
+  <button data-t="p3">🧅 Murakkab</button>
+  <button data-t="p4">🎮 O'yin</button>
+  <button data-t="p5">📖 Masala</button>
+</nav>
+
+<!-- 1 -->
+<section class="panel on" id="p1">
+  <div class="card">
+    <h2>⚖️ Tenglama — bu tarozi</h2>
+    <p>Tenglik belgisi (=) tarozining o'rtasi. Ikki pallada <b>teng og'irlik</b> bo'lsa, tarozi muvozanatda. Noma'lum <b>x</b> ni yolg'iz qoldirish uchun nima qilsak, <b>ikkala pallada ham</b> shuni qilamiz!</p>
+    <div class="bigEq" id="sEq"></div>
+    <svg id="scale" viewBox="0 0 400 300">
+      <polygon points="200,110 172,282 228,282" fill="#6c4cf1" opacity=".22"/>
+      <rect x="125" y="280" width="150" height="12" rx="6" fill="#6c4cf1"/>
+      <g id="beam">
+        <rect x="70" y="104" width="260" height="12" rx="6" fill="#6c4cf1"/>
+        <g id="panL">
+          <line x1="70" y1="110" x2="8" y2="204" stroke="#6c4cf1" stroke-width="3"/><line x1="70" y1="110" x2="132" y2="204" stroke="#6c4cf1" stroke-width="3"/>
+          <rect x="0" y="202" width="140" height="11" rx="5.5" fill="#2ecc9a"/><g id="itL"></g>
+        </g>
+        <g id="panR">
+          <line x1="330" y1="110" x2="268" y2="204" stroke="#6c4cf1" stroke-width="3"/><line x1="330" y1="110" x2="392" y2="204" stroke="#6c4cf1" stroke-width="3"/>
+          <rect x="260" y="202" width="140" height="11" rx="5.5" fill="#3aa8ff"/><g id="itR"></g>
+        </g>
+        <circle cx="200" cy="110" r="11" fill="#ffc233" stroke="#d99a10" stroke-width="3"/>
+      </g>
+    </svg>
+    <div class="msg" id="sMsg"></div>
+    <div class="row">
+      <button class="btn r" id="sWrong">① Faqat chapdan ayir</button>
+      <button class="btn g" id="sRight">② Ikkalasidan ayir</button>
+      <button class="btn y" id="sNew">🎲 Yangi misol</button>
+    </div>
+    <p class="hint">Avval ①ni bosib, nima bo'lishini ko'ring. Keyin ②ni.</p>
+  </div>
+  <div class="card">
+    <h2>📚 Amal nomlari</h2>
+    <p class="hint">Qoidalarni eslab qolish uchun shu so'zlar kerak bo'ladi:</p>
+    <div class="terms">
+      <span style="background:#d9f7ec">a + b = c → a, b: qo'shiluvchilar, c: yig'indi</span>
+      <span style="background:#e0f1ff">a − b = c → a: kamayuvchi, b: ayriluvchi, c: ayirma</span>
+      <span style="background:#fff0cc">a · b = c → a, b: ko'paytuvchilar, c: ko'paytma</span>
+      <span style="background:#ffe3e7">a : b = c → a: bo'linuvchi, b: bo'luvchi, c: bo'linma</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="panel" id="p2">
+  <div class="card"><h2>🧩 Oltita asosiy tur</h2><p>Har kartada qoida bor. «Yechimni ko'rsat»ni bosing — qadamlar birin-ketin ochiladi, sariq quti esa javobga aylanadi! (Misollar kitobdagi 82-§ dan.)</p></div>
+  <div id="types"></div>
+</section>
+
+<!-- 3 -->
+<section class="panel" id="p3">
+  <div class="card">
+    <h2>🧅 Piyoz usuli</h2>
+    <p>Murakkab tenglama — piyoz kabi qatlam-qatlam. <b>Tashqaridan ichkariga</b> bir qatlamdan ochamiz:</p>
+    <div class="onion">
+      <svg viewBox="0 0 200 130" width="260"><ellipse cx="100" cy="66" rx="96" ry="60" fill="#ff5d73"/><ellipse cx="100" cy="66" rx="72" ry="45" fill="#ff8a9b"/><ellipse cx="100" cy="66" rx="48" ry="30" fill="#ffb3be"/><ellipse cx="100" cy="66" rx="25" ry="16" fill="#ffc233"/><text x="100" y="73" text-anchor="middle" font-size="20" font-weight="900" fill="#2b2250">x</text><text x="100" y="14" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">1) ma'lum tomonni hisobla</text><text x="100" y="125" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">2) qoida bilan qatlamni och</text></svg>
+    </div>
+    <p class="hint">① Ma'lum sonlar bor tomonni soddalashtiring. ② Qavs yoki amallarni qoidalar bilan birin-ketin oching. ③ Tekshiring!</p>
+  </div>
+  <div id="cx"></div>
+</section>
+
+<!-- 4 -->
+<section class="panel" id="p4">
+  <div class="card">
+    <div class="lv" id="lv"><button data-l="e" class="on">🌱 Oson</button><button data-l="m">🔥 O'rta</button><button data-l="h">🚀 Qiyin</button></div>
+    <div class="hud"><span>⭐ Ball: <b id="gScore">0</b></span><span>🔥 Seriya: <b id="gStreak">0</b></span><span>❓ <b id="gN">1</b>/10</span></div>
+    <div class="bar"><i id="gBar"></i></div>
+    <div id="gMain">
+      <div class="q" id="gQ"></div>
+      <div class="ans"><span>x =</span><input id="gIn" type="number" inputmode="numeric" placeholder="?"></div>
+      <div class="msg" id="gMsg" style="margin-top:12px">Javobni yozing va «Tekshir»ni bosing</div>
+      <div class="row" style="justify-content:center">
+        <button class="btn g" id="gOk">✔ Tekshir</button>
+        <button class="btn y" id="gHint">💡 Qoida</button>
+        <button class="btn" id="gSkip">⏭ O'tkaz</button>
+      </div>
+    </div>
+    <div id="gRes" class="res" style="display:none"></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="panel" id="p5">
+  <div class="card"><h2>📖 Tenglama tuzib yechamiz</h2><p>Matnli masalani tenglamaga aylantirish — eng zo'r qobiliyat! (83-§ masalalari)</p></div>
+  <div id="story"></div>
+</section>
+
+<footer>Manba: Usmonov, 3-sinf — 82-§ «10 000 ichida turli tenglamalar», 83-§ matnli masalalar</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const NS='http://www.w3.org/2000/svg';
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+
+/* background floaters */
+(()=>{const bg=$('#bg'),s=['+','−','×','÷','=','x','7','3'];for(let i=0;i<22;i++){const e=document.createElement('span');e.textContent=s[i%s.length];e.style.left=rnd(0,96)+'%';e.style.fontSize=rnd(22,60)+'px';e.style.animationDuration=rnd(14,32)+'s';e.style.animationDelay=-rnd(0,30)+'s';bg.appendChild(e)}})();
+
+/* tabs */
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* confetti */
+function confetti(n=26){const e=['🎉','⭐','✨','🟣','🟡','🟢','💥'];for(let i=0;i<n;i++){const s=document.createElement('div');s.className='conf';s.textContent=e[i%e.length];s.style.left=rnd(2,96)+'vw';s.style.animationDelay=(Math.random()*.5)+'s';s.style.animationDuration=(1.3+Math.random())+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+
+/* ===== TAROZI ===== */
+let cur=0,vel=0,target=0;
+(function loop(){vel+=(target-cur)*.09;vel*=.86;cur+=vel;
+  $('#beam').setAttribute('transform',`rotate(${cur} 200 110)`);
+  $('#panL').setAttribute('transform',`rotate(${-cur} 70 110)`);
+  $('#panR').setAttribute('transform',`rotate(${-cur} 330 110)`);
+  requestAnimationFrame(loop)})();
+function drawPan(g,items,cx){
+  g.innerHTML='';
+  const w=items.map(i=>Math.max(36,String(i.t).length*13+20)),gap=6,tot=w.reduce((a,b)=>a+b,0)+gap*(items.length-1);
+  let x=cx-tot/2;
+  items.forEach((it,k)=>{
+    const gg=mk('g',{class:it.fresh?'drop':''},g);
+    mk('rect',{x,y:166,width:w[k],height:36,rx:9,fill:it.c},gg);
+    const t=mk('text',{x:x+w[k]/2,y:185,'text-anchor':'middle','dominant-baseline':'central','font-size':18,'font-weight':900,fill:it.dark?'#2b2250':'#fff'},gg);
+    t.textContent=it.t;x+=w[k]+gap;
+  });
+}
+let S={};
+function sNew(){
+  const X=rnd(100,900),A=rnd(100,900);S={X,A,B:X+A,st:0};
+  $('#sEq').innerHTML=`<i>x</i> + ${A} = ${S.B}`;
+  render(0);
+}
+function render(st,wrong){
+  S.st=st;
+  const L=[{t:'x',c:'#ffc233',dark:1},{t:S.A,c:'#6c4cf1'}],R=[{t:S.B,c:'#3aa8ff'}];
+  let left=L,right=R,msg,cls='';
+  if(st===0){target=0;msg='Chap pallada <b>x</b> va <b>'+S.A+'</b>, o‘ngda <b>'+S.B+'</b>. Tarozi muvozanatda. x ni yolg‘iz qoldirish kerak!'}
+  if(st===1){left=[{t:'x',c:'#ffc233',dark:1,fresh:1}];target=9;cls='bad';msg='Voy! Faqat chapdan '+S.A+' ni oldik — tarozi o‘ngga og‘di 😱 Tenglik buzildi!'}
+  if(st===2){left=[{t:'x',c:'#ffc233',dark:1,fresh:1}];right=[{t:S.X,c:'#3aa8ff',fresh:1}];target=0;cls='ok';msg='Ikkala pallada ham '+S.A+' ni oldik ✅ Muvozanat tiklandi!<br>x = '+S.B+' − '+S.A+' = <b>'+S.X+'</b>';confetti(22)}
+  drawPan($('#itL'),left,70);drawPan($('#itR'),right,330);
+  const m=$('#sMsg');m.className='msg '+cls;m.innerHTML=msg;void m.offsetWidth;
+  $('#sWrong').disabled=st!==0;$('#sRight').disabled=st===2;
+  $('#sEq').innerHTML=st===2?`<i>x</i> = ${S.X}`:`<i>x</i> + ${S.A} = ${S.B}`;
+}
+$('#sWrong').onclick=()=>render(1);
+$('#sRight').onclick=()=>render(2);
+$('#sNew').onclick=sNew;
+sNew();
+
+/* ===== umumiy yechuvchi ===== */
+function solver(box,d){
+  box.innerHTML='<div class="steps"></div><div class="row"><button class="btn">▶ Yechimni ko‘rsat</button></div>';
+  let i=0;const st=box.querySelector('.steps'),b=box.querySelector('button');
+  b.onclick=()=>{
+    if(i>=d.steps.length){i=0;st.innerHTML='';b.textContent='▶ Yechimni ko‘rsat';d.onreset&&d.onreset();return}
+    const [l,h]=d.steps[i++];const e=document.createElement('div');e.className='step pop';
+    e.innerHTML=`<span class="lab">${l}</span><span class="m">${h}</span>`;st.appendChild(e);
+    if(i>=d.steps.length){b.textContent='↺ Qayta';d.ondone&&d.ondone()}else b.textContent='Keyingi qadam ▶';
+  };
+}
+
+/* ===== 6 TUR ===== */
+const TYPES=[
+ {c:'#2ecc9a',eq:'x + 4151 = 5480',rule:'Noma‘lum qo‘shiluvchi = yig‘indi − ma‘lum qo‘shiluvchi',ans:1329,
+  st:[['Tenglama','x + 4151 = 5480'],['Qoida','x — qo‘shiluvchi → yig‘indidan ayiramiz'],['Hisoblaymiz','x = 5480 − 4151'],['Natija','x = 1329'],['Tekshirish','1329 + 4151 = 5480 ✓']]},
+ {c:'#3aa8ff',eq:'x − 1127 = 6471',rule:'Noma‘lum kamayuvchi = ayirma + ayriluvchi',ans:7598,
+  st:[['Tenglama','x − 1127 = 6471'],['Qoida','x — kamayuvchi → ayirma va ayriluvchini qo‘shamiz'],['Hisoblaymiz','x = 6471 + 1127'],['Natija','x = 7598'],['Tekshirish','7598 − 1127 = 6471 ✓']]},
+ {c:'#8e75ff',eq:'3314 − x = 1201',rule:'Noma‘lum ayriluvchi = kamayuvchi − ayirma',ans:2113,
+  st:[['Tenglama','3314 − x = 1201'],['Qoida','x — ayriluvchi → kamayuvchidan ayirmani ayiramiz'],['Hisoblaymiz','x = 3314 − 1201'],['Natija','x = 2113'],['Tekshirish','3314 − 2113 = 1201 ✓']]},
+ {c:'#ffa41b',eq:'3 · x = 9447',rule:'Noma‘lum ko‘paytuvchi = ko‘paytma : ma‘lum ko‘paytuvchi',ans:3149,
+  st:[['Tenglama','3 · x = 9447'],['Qoida','x — ko‘paytuvchi → ko‘paytmani ma‘lum ko‘paytuvchiga bo‘lamiz'],['Hisoblaymiz','x = 9447 : 3'],['Natija','x = 3149'],['Tekshirish','3 · 3149 = 9447 ✓']]},
+ {c:'#ff5d73',eq:'x : 7 = 1234',rule:'Noma‘lum bo‘linuvchi = bo‘linma · bo‘luvchi',ans:8638,
+  st:[['Tenglama','x : 7 = 1234'],['Qoida','x — bo‘linuvchi → bo‘linmani bo‘luvchiga ko‘paytiramiz'],['Hisoblaymiz','x = 1234 · 7'],['Natija','x = 8638'],['Tekshirish','8638 : 7 = 1234 ✓']]},
+ {c:'#b44fe0',eq:'4096 : x = 512',rule:'Noma‘lum bo‘luvchi = bo‘linuvchi : bo‘linma',ans:8,
+  st:[['Tenglama','4096 : x = 512'],['Qoida','x — bo‘luvchi → bo‘linuvchini bo‘linmaga bo‘lamiz'],['Hisoblaymiz','x = 4096 : 512'],['Natija','x = 8'],['Tekshirish','4096 : 8 = 512 ✓']]}
+];
+TYPES.forEach((t,i)=>{
+  const d=document.createElement('div');d.className='card type';d.style.setProperty('--c',t.c);
+  d.innerHTML=`<div class="top"><div class="eq">${t.eq}</div><div class="mys">x</div></div><div class="rule">📌 ${t.rule}</div><div class="sv"></div>`;
+  $('#types').appendChild(d);
+  const m=d.querySelector('.mys');
+  solver(d.querySelector('.sv'),{steps:t.st,ondone(){m.textContent=t.ans;m.classList.add('spin');confetti(10)},onreset(){m.textContent='x';m.classList.remove('spin')}});
+});
+
+/* ===== MURAKKAB ===== */
+const CX=[
+ {c:'#ff5d73',eq:'(x − 300) · 5 = 400',ans:380,st:[['Qatlam 1','(x − 300) — ko‘paytuvchi'],['Qoida','Ko‘paytuvchi = ko‘paytma : ma‘lum ko‘paytuvchi'],['Och','x − 300 = 400 : 5 = 80'],['Qatlam 2','x — kamayuvchi: ayirma + ayriluvchi'],['Och','x = 80 + 300 = 380'],['Tekshirish','(380 − 300) · 5 = 400 ✓']]},
+ {c:'#3aa8ff',eq:'120 : (36 − x) = 10',ans:24,st:[['Qatlam 1','(36 − x) — bo‘luvchi'],['Qoida','Bo‘luvchi = bo‘linuvchi : bo‘linma'],['Och','36 − x = 120 : 10 = 12'],['Qatlam 2','x — ayriluvchi: kamayuvchi − ayirma'],['Och','x = 36 − 12 = 24'],['Tekshirish','120 : (36 − 24) = 120 : 12 = 10 ✓']]},
+ {c:'#2ecc9a',eq:'3600 : 100 + a = 14 · 40',ans:524,st:[['① Soddalashtir','3600 : 100 = 36 va 14 · 40 = 560'],['Yangi tenglama','36 + a = 560'],['Qoida','Qo‘shiluvchi = yig‘indi − ma‘lum qo‘shiluvchi'],['Och','a = 560 − 36 = 524'],['Tekshirish','3600 : 100 + 524 = 560 ✓']]},
+ {c:'#b44fe0',eq:'80 − x : 3 = 100 − 38',ans:54,st:[['① Soddalashtir','100 − 38 = 62'],['Yangi tenglama','80 − x : 3 = 62'],['Qatlam 1','(x : 3) — ayriluvchi: 80 − 62'],['Och','x : 3 = 18'],['Qatlam 2','x — bo‘linuvchi: bo‘linma · bo‘luvchi'],['Och','x = 18 · 3 = 54'],['Tekshirish','80 − 54 : 3 = 80 − 18 = 62 ✓']]}
+];
+CX.forEach(t=>{
+  const d=document.createElement('div');d.className='card type';d.style.setProperty('--c',t.c);
+  d.innerHTML=`<div class="top"><div class="eq" style="font-size:21px">${t.eq}</div><div class="mys">x</div></div><div class="sv"></div>`;
+  $('#cx').appendChild(d);const m=d.querySelector('.mys');
+  solver(d.querySelector('.sv'),{steps:t.st,ondone(){m.textContent=t.ans;m.classList.add('spin');confetti(10)},onreset(){m.textContent='x';m.classList.remove('spin')}});
+});
+
+/* ===== O'YIN ===== */
+const RG={e:[10,99,2,9],m:[100,999,11,60],h:[1000,4999,12,99]};
+let G={l:'e',score:0,streak:0,n:1,q:null,tries:0};
+const RULES=['Qo‘shiluvchi = yig‘indi − ma‘lum qo‘shiluvchi','Kamayuvchi = ayirma + ayriluvchi','Ayriluvchi = kamayuvchi − ayirma','Ko‘paytuvchi = ko‘paytma : ma‘lum ko‘paytuvchi','Bo‘linuvchi = bo‘linma · bo‘luvchi','Bo‘luvchi = bo‘linuvchi : bo‘linma'];
+function genQ(){
+  const [lo,hi,mlo,mhi]=RG[G.l],k=rnd(0,5);let x,a,b,t;
+  if(k===0){x=rnd(lo,hi);a=rnd(lo,hi);b=x+a;t=`x + ${a} = ${b}`}
+  if(k===1){a=rnd(lo,hi);b=rnd(lo,hi);x=a+b;t=`x − ${a} = ${b}`}
+  if(k===2){x=rnd(lo,hi);b=rnd(lo,hi);a=x+b;t=`${a} − x = ${b}`}
+  if(k===3){a=rnd(mlo,mhi);x=rnd(G.l==='e'?10:lo>100?30:11,G.l==='e'?99:G.l==='m'?99:99);b=a*x;t=`${a} · x = ${b}`}
+  if(k===4){a=rnd(mlo,mhi);b=rnd(10,99);x=a*b;t=`x : ${a} = ${b}`}
+  if(k===5){x=rnd(mlo,mhi);b=rnd(10,99);a=x*b;t=`${a} : x = ${b}`}
+  return {t,x,k};
+}
+function gNext(){
+  G.q=genQ();G.tries=0;$('#gQ').textContent=G.q.t;$('#gIn').value='';$('#gN').textContent=G.n;
+  $('#gBar').style.width=((G.n-1)*10)+'%';
+  const m=$('#gMsg');m.className='msg';m.textContent='Javobni yozing va «Tekshir»ni bosing';
+}
+function gStart(){G.score=0;G.streak=0;G.n=1;$('#gScore').textContent=0;$('#gStreak').textContent=0;$('#gMain').style.display='';$('#gRes').style.display='none';gNext()}
+function gAdvance(){
+  if(G.n>=10){gEnd();return}
+  G.n++;gNext();
+}
+function gEnd(){
+  $('#gBar').style.width='100%';$('#gMain').style.display='none';
+  const r=$('#gRes');r.style.display='';
+  const s=G.score>=170?3:G.score>=100?2:1;
+  r.innerHTML=`<div class="st">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><h2>${s===3?'Tenglama ustasi! 🏆':s===2?'Juda yaxshi! 💪':'Yaxshi boshlanish! 🌱'}</h2><p>Ball: <b>${G.score}</b></p><button class="btn g" id="gAgain">🔁 Qayta o‘ynash</button>`;
+  $('#gAgain').onclick=gStart;if(s>1)confetti(40);
+}
+function gCheck(){
+  const v=$('#gIn').value;if(v==='')return;
+  const m=$('#gMsg');
+  if(+v===G.q.x){
+    G.streak++;G.score+=10+Math.min(G.streak-1,5)*2;
+    $('#gScore').textContent=G.score;$('#gStreak').textContent=G.streak;
+    m.className='msg ok';m.innerHTML='🎉 To‘g‘ri! '+(G.streak>2?'🔥 Seriya '+G.streak+'!':'Barakalla!');confetti(14);
+    setTimeout(gAdvance,900);
+  }else{
+    G.streak=0;G.tries++;$('#gStreak').textContent=0;
+    m.className='msg bad';void m.offsetWidth;
+    m.innerHTML=G.tries>=2?'Yo‘q 😕 To‘g‘ri javob: <b>'+G.q.x+'</b>. Qoida: '+RULES[G.q.k]:'Yo‘q, yana urinib ko‘ring! 💡 tugmasi qoidani eslatadi';
+    if(G.tries>=2)setTimeout(gAdvance,2600);
+  }
+}
+$('#gOk').onclick=gCheck;
+$('#gIn').addEventListener('keydown',e=>{if(e.key==='Enter')gCheck()});
+$('#gHint').onclick=()=>{const m=$('#gMsg');m.className='msg';m.innerHTML='💡 '+RULES[G.q.k]};
+$('#gSkip').onclick=()=>{G.streak=0;$('#gStreak').textContent=0;gAdvance()};
+document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',x===b));G.l=b.dataset.l;gStart()});
+gStart();
+
+/* ===== MASALALAR ===== */
+const ST=[
+ {c:'#ffa41b',emoji:'✖️',q:'Birinchi ko‘paytuvchi 21 ga, ikkinchisi noma‘lum son x, ko‘paytmaning qiymati esa 4347 ga teng. Tenglama tuzib, ikkinchi ko‘paytuvchini toping.',ans:207,
+  st:[['Ma‘lum','1-ko‘paytuvchi = 21, ko‘paytma = 4347'],['Tenglama','21 · x = 4347'],['Qoida','Ko‘paytuvchi = ko‘paytma : ma‘lum ko‘paytuvchi'],['Hisob','x = 4347 : 21 = 207'],['Tekshirish','21 · 207 = 4347 ✓'],['Javob','Ikkinchi ko‘paytuvchi — 207']]},
+ {c:'#3aa8ff',emoji:'📚',q:'Umar bir haftada 120 betli ertak kitobning 52 betini o‘qidi. Ikkinchi hafta ham o‘qigandan keyin kitobning 17 beti qoldi. Umar ikkinchi hafta necha bet o‘qiganini tenglama tuzib toping.',ans:51,
+  st:[['Belgilaymiz','2-hafta o‘qilgani = x bet'],['Tenglama','120 − 52 − x = 17'],['Soddalashtir','68 − x = 17'],['Qoida','Ayriluvchi = kamayuvchi − ayirma'],['Hisob','x = 68 − 17 = 51'],['Tekshirish','52 + 51 + 17 = 120 ✓'],['Javob','Umar 51 bet o‘qigan']]}
+];
+ST.forEach(t=>{
+  const d=document.createElement('div');d.className='card type';d.style.setProperty('--c',t.c);
+  d.innerHTML=`<div class="top"><div style="font-size:34px">${t.emoji}</div><div style="flex:1;font-weight:700;font-size:14.5px;line-height:1.4">${t.q}</div><div class="mys">x</div></div><div class="sv"></div>`;
+  $('#story').appendChild(d);const m=d.querySelector('.mys');
+  solver(d.querySelector('.sv'),{steps:t.st,ondone(){m.textContent=t.ans;m.classList.add('spin');confetti(14)},onreset(){m.textContent='x';m.classList.remove('spin')}});
+});
+</script>
+</body>
+</html>
