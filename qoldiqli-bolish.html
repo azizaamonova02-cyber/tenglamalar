@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qoldiqli bo'lish olami</title>
+<style>
+:root{--ink:#2b2250;--p:#6c4cf1;--p2:#8e75ff;--y:#ffc233;--g:#2ecc9a;--r:#ff5d73;--b:#3aa8ff;--o:#ff9a3c;--card:#fff;--soft:#f1ecff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff4dc,#f3ecff 55%,#e4f6ff);min-height:100vh;overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bg span{position:absolute;font-weight:800;opacity:.1;color:var(--p);animation:float linear infinite}
+@keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:14px 14px 60px}
+header{text-align:center;padding:16px 6px 4px}
+.mascot{width:78px;height:78px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe08a,var(--y));display:grid;place-items:center;font-size:44px;font-weight:900;color:var(--p);box-shadow:0 8px 0 #e0a010,0 14px 24px #0002;animation:bob 2.2s ease-in-out infinite;position:relative}
+.mascot:before,.mascot:after{content:"";position:absolute;top:17px;width:9px;height:9px;background:var(--ink);border-radius:50%;animation:blink 4s infinite}
+.mascot:before{left:21px}.mascot:after{right:21px}
+.mascot b{margin-top:16px;line-height:1}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+h1{margin:6px 0 2px;font-size:29px;letter-spacing:-.5px;background:linear-gradient(90deg,var(--p),var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;opacity:.7;font-size:14px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;margin:8px -4px 6px;background:linear-gradient(#fff8ecf0,#fff8ec00);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:0;padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #0001;cursor:pointer;transition:.2s}
+nav button.on{background:var(--p);color:#fff;transform:translateY(-2px);box-shadow:0 5px 0 #4a30c0}
+.panel{display:none;animation:fade .45s}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0000000d,0 12px 28px #6c4cf11a}
+h2{margin:0 0 6px;font-size:21px}h3{margin:14px 0 6px;font-size:16px}
+p{line-height:1.5;margin:6px 0}
+.hint{font-size:13px;opacity:.7}
+.btn{border:0;border-radius:14px;padding:11px 16px;font-weight:800;font-size:14px;color:#fff;background:var(--p);box-shadow:0 4px 0 #4a30c0;cursor:pointer;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4a30c0}
+.btn.g{background:var(--g);box-shadow:0 4px 0 #1b9a73}
+.btn.r{background:var(--r);box-shadow:0 4px 0 #c93a50}
+.btn.y{background:var(--y);color:var(--ink);box-shadow:0 4px 0 #d99a10}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;font-weight:700;font-size:14px}
+.chips button{border:2px solid var(--p2);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;color:var(--p);cursor:pointer;font-size:14px}
+.chips button.on{background:var(--p);color:#fff}
+.chips input[type=range]{flex:1;min-width:120px;accent-color:var(--p)}
+.bigEq{text-align:center;font-size:30px;font-weight:900;margin:8px 0;letter-spacing:.5px}
+.msg{min-height:54px;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:15px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;transition:background .3s;line-height:1.4}
+.msg.bad{background:#ffe3e7;animation:shake .5s}
+.msg.ok{background:#d9f7ec}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* boxes */
+.boxes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0;min-height:70px}
+.bx{display:grid;grid-template-columns:repeat(2,34px);gap:3px;padding:6px;border:3px dashed #b9a9ff;border-radius:12px;background:#faf8ff;position:relative;transition:.3s}
+.bx.full{border:3px solid var(--g);background:#e8fbf4;box-shadow:0 0 0 4px #2ecc9a22}
+.bx.full:after{content:"✓";position:absolute;top:-12px;right:-8px;background:var(--g);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px;font-weight:900}
+.sl{width:34px;height:30px;display:grid;place-items:center;font-size:22px;border-radius:8px;background:#0000000a}
+.tray{display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:44px;padding:8px;border-radius:14px;border:3px dashed var(--r);background:#fff1f3;margin:6px 0}
+.tray:empty:before{content:"ortib qolgan detal yo‘q";color:#b57;font-size:13px;font-weight:700}
+.tray.has:before{content:"ortib qoldi:";color:var(--r);font-weight:800;font-size:13px;margin-right:6px}
+.gear{display:inline-block;animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.3) translateY(-24px);opacity:0}}
+/* steps */
+.step{display:flex;gap:10px;align-items:baseline;padding:8px 10px;margin:6px 0;border-radius:12px;background:#f8f6ff}
+.step .lab{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--p);flex:0 0 76px}
+.step .m{font-weight:700;font-size:16px;line-height:1.45;flex:1}
+.step.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+.mults{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mc{padding:5px 9px;border-radius:10px;background:#fff;border:2px solid #d8d0ff;font-weight:800;font-size:14px;animation:pop .4s backwards;transition:.3s}
+.mc:nth-child(2){animation-delay:.12s}.mc:nth-child(3){animation-delay:.24s}.mc:nth-child(4){animation-delay:.36s}.mc:nth-child(5){animation-delay:.48s}.mc:nth-child(6){animation-delay:.6s}.mc:nth-child(7){animation-delay:.72s}.mc:nth-child(8){animation-delay:.84s}.mc:nth-child(9){animation-delay:.96s}.mc:nth-child(n+10){animation-delay:1.08s}
+.mc.win{background:var(--y);border-color:#d99a10;transform:scale(1.12)}
+.mc.big{background:#ffe3e7;border-color:var(--r);text-decoration:line-through;opacity:.8}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;margin:8px 0;min-height:30px}
+.dot{width:14px;height:14px;border-radius:50%;background:#c4baf5;margin:2px;animation:pop .35s backwards}
+.grp{display:inline-flex;flex-wrap:wrap;max-width:132px;justify-content:center;border:2px dashed var(--c);border-radius:12px;padding:3px;margin:4px;background:color-mix(in srgb,var(--c) 10%,#fff);animation:pop .5s backwards}
+.grp .dot{background:var(--c);margin:1.5px;width:12px;height:12px}
+.grp.left{border-style:solid;animation:pop .5s backwards,pulse 1.2s .6s 3}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.cap{text-align:center;font-size:13px;font-weight:700;opacity:.75;min-height:18px}
+/* game */
+.hud{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--b));transition:width .5s}
+.q{font-size:32px;font-weight:900;text-align:center;margin:16px 0 8px;line-height:1.25}
+.q.s{font-size:19px}
+.ans{display:flex;gap:14px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.ans label{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:800;gap:4px;color:var(--p)}
+.ans input{width:104px;font-size:26px;font-weight:900;text-align:center;padding:8px;border-radius:14px;border:3px solid var(--p2);outline:none;color:var(--ink)}
+.ans input:focus{border-color:var(--y)}
+.res{text-align:center}.res .st{font-size:44px;letter-spacing:6px}
+.conf{position:fixed;top:-20px;font-size:22px;z-index:99;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg);opacity:.9}}
+/* masalalar */
+.type{border-left:8px solid var(--c)}
+.top{display:flex;align-items:center;gap:12px}
+.mys{width:54px;height:54px;border-radius:16px;background:var(--y);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 4px 0 #d99a10;flex:0 0 auto}
+.mys.spin{animation:spin .8s;background:var(--g);box-shadow:0 4px 0 #1b9a73;color:#fff}
+@keyframes spin{from{transform:rotateY(0) scale(.6)}to{transform:rotateY(360deg) scale(1)}}
+.mv{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:8px 0;font-size:20px;text-align:center}
+.mv span{transition:.4s;border-radius:8px}
+.mv span.used{filter:grayscale(1);opacity:.35;transform:scale(.8)}
+.mv span.u0{background:#ffe3e7}.mv span.u1{background:#fff0cc}.mv span.u2{background:#e0f1ff}
+.mv span.left{background:#d9f7ec;animation:pulse 1s 2}
+.scheme{margin:8px 0}
+.sbar{display:flex;height:42px;border-radius:12px;overflow:hidden;border:3px solid var(--p)}
+.sbar div{display:grid;place-items:center;font-weight:900;font-size:16px;transition:.5s}
+.sbar .k{background:#e0f1ff}.sbar .u{background:var(--y)}
+.sbar .u.done{background:var(--g);color:#fff}
+.stot{text-align:center;border-top:3px solid var(--p);margin-top:6px;padding-top:2px;font-weight:900;position:relative}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.flip{perspective:600px;height:84px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face2{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;text-align:center;border-radius:16px;font-weight:900;padding:4px}
+.face2.fr{background:linear-gradient(135deg,#e9e2ff,#fff);font-size:22px;border:3px solid var(--p2)}
+.face2.bk{background:linear-gradient(135deg,#d9f7ec,#fff);transform:rotateY(180deg);font-size:16px;border:3px solid var(--g);line-height:1.3}
+.face2.bk small{display:block;font-size:11px;opacity:.7;font-weight:700}
+/* kub */
+.netwrap{text-align:center}
+#net{width:100%;max-width:340px}
+.cnt{font-weight:900;color:var(--r);min-height:24px;text-align:center}
+.stage3d{position:relative;height:300px;perspective:800px;margin:6px 0;background:radial-gradient(ellipse at 50% 85%,#e3dcff,transparent 65%)}
+.shift{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;transform-style:preserve-3d;transition:transform 1s;transform:translateX(-35px)}
+.folded .shift{transform:translateX(0)}
+.scene{position:absolute;left:0;top:0;width:70px;height:70px;transform-style:preserve-3d;transform-origin:35px 35px 35px}
+.folded .scene{animation:turn 9s linear infinite}
+@keyframes turn{from{transform:rotateX(-28deg) rotateY(0)}to{transform:rotateX(-28deg) rotateY(360deg)}}
+.face{position:absolute;width:70px;height:70px;transform-style:preserve-3d;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;transition:transform 1.3s ease-in-out;box-shadow:inset 0 0 0 2px #fff9}
+.face span{pointer-events:none}
+.fB{left:0;top:0;background:#6c4cf1}
+.fA{left:-70px;top:0;transform-origin:100% 50%;background:#ff5d73}
+.fC{left:70px;top:0;transform-origin:0 50%;background:#2ecc9a}
+.fD{left:70px;top:0;transform-origin:0 50%;background:#3aa8ff;transition-delay:.7s}
+.fT{left:0;top:-70px;transform-origin:50% 100%;background:#ff9a3c}
+.fU{left:0;top:70px;transform-origin:50% 0;background:#b44fe0}
+.folded .fA{transform:rotateY(90deg)}
+.folded .fC{transform:rotateY(-90deg)}
+.folded .fD{transform:rotateY(-90deg)}
+.folded .fT{transform:rotateX(-90deg)}
+.folded .fU{transform:rotateX(90deg)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.meta span{font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:999px;background:#fff;box-shadow:0 2px 0 #0001}
+.meta span:nth-child(1){background:#e0f1ff}.meta span:nth-child(2){background:#fff0cc}.meta span:nth-child(3){background:#ffe3e7}
+footer{text-align:center;font-size:12px;opacity:.55;margin-top:26px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="wrap">
+<header>
+  <div class="mascot"><b>÷</b></div>
+  <h1>Qoldiqli bo‘lish olami</h1>
+  <p class="sub">23-dars: bo‘lamiz, qoldiqni topamiz, kubni yig‘amiz! ✨</p>
+  <div class="meta"><span>🎓 3-sinf</span><span>📘 Mavzu: Qoldiqli bo‘lish algoritmi</span><span>✍️ Muallif: Aziza Amanova (@boshmatematika)</span></div>
+</header>
+
+<nav id="nav">
+  <button data-t="p1" class="on">🎁 Qutilar</button>
+  <button data-t="p2">🪜 Algoritm</button>
+  <button data-t="p3">🎮 O‘yin</button>
+  <button data-t="p4">🔩 Masalalar</button>
+  <button data-t="p5">🧊 Kub yoyilmasi</button>
+</nav>
+
+<!-- 1 -->
+<section class="panel on" id="p1">
+  <div class="card">
+    <h2>🎁 Detallarni qutilarga joylaymiz</h2>
+    <p>Tokar detallarni qutilarga joylaydi. Qutiga necha detal sig‘adi, shuncha bo‘lib joylaymiz. Nechta quti to‘ladi? Nechta detal <b>ortib qoladi</b>?</p>
+    <div class="chips" id="c1d">Qutiga: <button data-d="3">3 tadan</button><button data-d="4" class="on">4 tadan</button><button data-d="5">5 tadan</button><button data-d="6">6 tadan</button></div>
+    <div class="chips" id="c1n">Detal: <button data-n="11" class="on">11</button><button data-n="35">35</button><input type="range" id="nr" min="1" max="48" value="11"><b id="nv">11</b></div>
+    <div class="boxes" id="boxes"></div>
+    <div class="tray" id="tray"></div>
+    <div class="bigEq" id="eq1"></div>
+    <div class="msg" id="m1"></div>
+    <div class="row"><button class="btn g" id="go1">▶ Birin-ketin joylashtir</button></div>
+    <p class="hint">Muhim: qoldiq har doim <b>qutiga sig‘adigan sondan kichik</b> bo‘ladi. Aks holda yana bitta quti to‘lardi!</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="panel" id="p2">
+  <div class="card">
+    <h2>🪜 Qoldiqli bo‘lish algoritmi</h2>
+    <p>Misolni tanlang va <b>«Keyingi qadam»</b>ni bosing. Har bosishda yangi qadam paydo bo‘ladi.</p>
+    <div class="chips" id="aChips"></div>
+    <div class="bigEq" id="aEq"></div>
+    <div class="dots" id="aDots"></div>
+    <div class="cap" id="aCap"></div>
+    <div id="aSteps"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="panel" id="p3">
+  <div class="card">
+    <div class="chips" id="lv"><button data-l="e" class="on">🌱 Oson</button><button data-l="m">🔥 O‘rta</button><button data-l="h">🚀 Qiyin</button></div>
+    <div class="hud"><span>⭐ Ball: <b id="gScore">0</b></span><span>🔥 Seriya: <b id="gStreak">0</b></span><span>❓ <b id="gN">1</b>/10</span></div>
+    <div class="bar"><i id="gBar"></i></div>
+    <div id="gMain">
+      <div class="q" id="gQ"></div>
+      <div class="ans">
+        <label id="l1"><span id="t1">bo‘linma</span><input id="gI1" type="number" inputmode="numeric" placeholder="?"></label>
+        <label id="l2"><span>qoldiq</span><input id="gI2" type="number" inputmode="numeric" placeholder="?"></label>
+      </div>
+      <div class="msg" id="gMsg" style="margin-top:12px">Javobni yozing va «Tekshir»ni bosing</div>
+      <div class="row" style="justify-content:center">
+        <button class="btn g" id="gOk">✔ Tekshir</button>
+        <button class="btn y" id="gHint">💡 Maslahat</button>
+        <button class="btn" id="gSkip">⏭ O‘tkaz</button>
+      </div>
+    </div>
+    <div id="gRes" class="res" style="display:none"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="panel" id="p4">
+  <div class="card"><h2>🔩 Masalalar</h2><p>Darslikdagi 3- va 4-topshiriqlar. Qadamlarni birin-ketin oching.</p></div>
+  <div id="story"></div>
+  <div class="card">
+    <h2>🃏 Kartochkalar: bosing — javob chiqadi</h2>
+    <h3>2-topshiriq</h3><div class="fgrid" id="f2"></div>
+    <h3>10-topshiriq (uyga vazifa)</h3><div class="fgrid" id="f10"></div>
+    <div class="row"><button class="btn y" id="flipAll">🔄 Hammasini aylantir</button></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="panel" id="p5">
+  <div class="card">
+    <h2>🧊 Mantiqiy masala: kub yoyilmasi</h2>
+    <p>6 ta bir xil kvadratdan rasmdagidek shakl tuzildi. Uning perimetri <b>84 sm</b>. Bitta kvadratning perimetri nimaga teng?</p>
+    <div class="netwrap"><svg id="net" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="cnt" id="edgeCnt"></div>
+    <div id="netSteps"></div>
+  </div>
+  <div class="card" id="cubeCard">
+    <h2>🧊 Bu shakl — kub yoyilmasi!</h2>
+    <p>Qog‘ozga chizib qirqsangiz, buklab kub yasash mumkin. Tugmani bosing va kub qanday yig‘ilishini ko‘ring.</p>
+    <div class="stage3d" id="stage"><div class="shift"><div class="scene">
+      <div class="face fB"><span>1</span>
+        <div class="face fA"><span>2</span></div>
+        <div class="face fC"><span>3</span><div class="face fD"><span>4</span></div></div>
+        <div class="face fT"><span>5</span></div>
+        <div class="face fU"><span>6</span></div>
+      </div>
+    </div></div></div>
+    <div class="msg" id="cubeMsg">Kvadratlar tekis yotibdi</div>
+    <div class="row"><button class="btn" id="foldBtn">🧊 Kubga yig‘</button></div>
+  </div>
+</section>
+
+<footer>3-sinf matematika · 23-dars. Qoldiqli bo‘lish algoritmi (44–45-betlar)<br>Muallif: Aziza Amanova · @boshmatematika</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const NS='http://www.w3.org/2000/svg';
+const svgEl=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+
+(()=>{const bg=$('#bg'),s=['÷','+','−','×','=','7','3','8','r'];for(let i=0;i<22;i++){const e=document.createElement('span');e.textContent=s[i%s.length];e.style.left=rnd(0,96)+'%';e.style.fontSize=rnd(22,60)+'px';e.style.animationDuration=rnd(14,32)+'s';e.style.animationDelay=-rnd(0,30)+'s';bg.appendChild(e)}})();
+
+$$('#nav button').forEach(b=>b.onclick=()=>{
+  $$('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+function confetti(n=26){const e=['🎉','⭐','✨','🟣','🟡','🟢','💥'];for(let i=0;i<n;i++){const s=document.createElement('div');s.className='conf';s.textContent=e[i%e.length];s.style.left=rnd(2,96)+'vw';s.style.animationDelay=(Math.random()*.5)+'s';s.style.animationDuration=(1.3+Math.random())+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+
+function stepper(box,steps,h={}){
+  box.innerHTML='<div class="steps"></div><div class="row"><button class="btn">▶ Boshlaymiz</button></div>';
+  const st=box.querySelector('.steps'),b=box.querySelector('button');let i=0;
+  b.onclick=()=>{
+    if(i>=steps.length){i=0;st.innerHTML='';b.textContent='▶ Boshlaymiz';h.onReset&&h.onReset();return}
+    const [l,html]=steps[i];
+    const e=document.createElement('div');e.className='step pop';
+    e.innerHTML=`<span class="lab">${l}</span><span class="m">${html}</span>`;st.appendChild(e);
+    h.onStep&&h.onStep(i,e);i++;
+    if(i>=steps.length){b.textContent='↺ Qayta';h.onDone&&h.onDone()}else b.textContent='Keyingi qadam ▶';
+  };
+}
+const hue=g=>`hsl(${(g*53+250)%360} 70% 52%)`;
+
+/* ===== 1. QUTILAR ===== */
+let D=4,timer=null;
+function show1(animate){
+  clearTimeout(timer);
+  const N=+$('#nr').value,full=Math.floor(N/D),r=N%D;
+  $('#nv').textContent=N;
+  $$('#c1n button').forEach(b=>b.classList.toggle('on',+b.dataset.n===N));
+  const boxes=$('#boxes'),tray=$('#tray');boxes.innerHTML='';tray.innerHTML='';
+  const slots=[];
+  for(let i=0;i<full;i++){
+    const bx=document.createElement('div');bx.className='bx';
+    for(let k=0;k<D;k++){const s=document.createElement('div');s.className='sl';bx.appendChild(s);slots.push({el:s,box:bx,last:k===D-1})}
+    boxes.appendChild(bx);
+  }
+  for(let k=0;k<r;k++){const s=document.createElement('div');s.className='sl';tray.appendChild(s);slots.push({el:s,tray:true})}
+  tray.classList.toggle('has',r>0);
+  const finish=()=>{
+    $('#eq1').innerHTML=`${N} : ${D} = <span style="color:var(--g)">${full}</span> <span style="font-size:20px">(qoldiq <span style="color:var(--r)">${r}</span>)</span>`;
+    $('#m1').className='msg ok';
+    $('#m1').innerHTML=r?`${full} ta quti to‘ldi, ${r} ta detal ortib qoldi.<br>${r} &lt; ${D}, shuning uchun yana quti to‘lmaydi!`:`${full} ta quti to‘ldi, hech narsa ortmadi — qoldiqsiz bo‘ldi!`;
+    $('#go1').disabled=false;
+  };
+  const put=(s)=>{s.el.innerHTML='<span class="gear">⚙️</span>';if(s.last)s.box.classList.add('full')};
+  if(!animate){slots.forEach(put);finish();return}
+  $('#go1').disabled=true;$('#m1').className='msg';$('#eq1').textContent='';
+  let i=0;
+  (function tick(){
+    if(i>=slots.length){finish();if(full>0)confetti(12);return}
+    put(slots[i]);i++;$('#m1').textContent=`Joylanmoqda: ${i} ta detal…`;
+    timer=setTimeout(tick,i>40?60:110);
+  })();
+}
+$('#nr').oninput=()=>show1(false);
+$$('#c1n button').forEach(b=>b.onclick=()=>{$('#nr').value=b.dataset.n;show1(true)});
+$$('#c1d button').forEach(b=>b.onclick=()=>{D=+b.dataset.d;$$('#c1d button').forEach(x=>x.classList.toggle('on',x===b));show1(false)});
+$('#go1').onclick=()=>show1(true);
+show1(false);
+
+/* ===== 2. ALGORITM ===== */
+const EX=[[31,8],[73,8],[96,9],[58,7],[64,6],[21,5]];
+let curEx=[31,8];
+function buildChips(){
+  const c=$('#aChips');c.innerHTML='';
+  EX.forEach(([a,b])=>{const x=document.createElement('button');x.textContent=`${a} : ${b}`;x.className=(a===curEx[0]&&b===curEx[1])?'on':'';x.onclick=()=>{curEx=[a,b];setupAlg();buildChips()};c.appendChild(x)});
+  const d=document.createElement('button');d.textContent='🎲 Tasodifiy';d.onclick=()=>{const b=rnd(3,9);curEx=[rnd(b*2+1,99),b];setupAlg();buildChips()};c.appendChild(d);
+}
+function setupAlg(){
+  const [a,b]=curEx,m=Math.floor(a/b),r=a%b,p=m*b;
+  $('#aEq').textContent=`${a} : ${b} = ?`;
+  const dots=$('#aDots'),cap=$('#aCap');
+  const plain=()=>{dots.innerHTML='';for(let i=0;i<a;i++){const d=document.createElement('span');d.className='dot';d.style.animationDelay=(i*8)+'ms';dots.appendChild(d)}cap.textContent=`${a} ta nuqta`};
+  const grouped=()=>{
+    dots.innerHTML='';
+    for(let g=0;g<m;g++){const gr=document.createElement('div');gr.className='grp';gr.style.setProperty('--c',hue(g));gr.style.animationDelay=(g*90)+'ms';for(let k=0;k<b;k++){const d=document.createElement('span');d.className='dot';gr.appendChild(d)}dots.appendChild(gr)}
+    if(r){const gr=document.createElement('div');gr.className='grp left';gr.style.setProperty('--c','#ff5d73');gr.style.animationDelay=(m*90)+'ms';for(let k=0;k<r;k++){const d=document.createElement('span');d.className='dot';gr.appendChild(d)}dots.appendChild(gr)}
+    cap.innerHTML=`${m} ta guruh (har birida ${b} ta)`+(r?` va <span style="color:var(--r)">${r} ta ortib qoldi</span>`:' — hech narsa ortmadi');
+  };
+  plain();
+  let mult='';for(let k=1;k<=m+1;k++)mult+=`<span class="mc" data-k="${k}">${b}·${k}=${b*k}</span>`;
+  const steps=[
+    ['1-qadam',`${b} ning ko‘paytirish jadvalini yozamiz:<div class="mults">${mult}</div>`],
+    ['2-qadam',`${a} dan kichik va ${b} ga bo‘linadigan <b>eng katta son</b>: <b style="color:#d98a00">${p}</b><br><span style="font-weight:600;font-size:14px">${b*(m+1)} esa ${a} dan katta, u yaramaydi.</span>`],
+    ['3-qadam',`Bu sonni ${b} ga bo‘lamiz: ${p} : ${b} = <b style="color:var(--g)">${m}</b> — bo‘linma`],
+    ['4-qadam',`${a} dan ${p} ni ayiramiz: ${a} − ${p} = <b style="color:var(--r)">${r}</b> — qoldiq`],
+    ['Javob',`<span style="font-size:20px">${a} : ${b} = ${m} (qoldiq ${r})</span><br><span style="font-weight:600;font-size:14px">Tekshirish: ${b}·${m} + ${r} = ${a} ✓ &nbsp; Qoldiq ${r} &lt; ${b} ✓</span>`]
+  ];
+  stepper($('#aSteps'),steps,{
+    onStep(i){
+      if(i===1){const w=$(`.mc[data-k="${m}"]`),bg=$(`.mc[data-k="${m+1}"]`);w&&w.classList.add('win');bg&&bg.classList.add('big')}
+      if(i===2)grouped();
+      if(i===4){confetti(16);$('#aEq').textContent=`${a} : ${b} = ${m} (qoldiq ${r})`}
+    },
+    onReset(){plain();$('#aEq').textContent=`${a} : ${b} = ?`}
+  });
+}
+buildChips();setupAlg();
+
+/* ===== 3. O'YIN ===== */
+let G={lv:'e',score:0,streak:0,n:1,q:null,tries:0};
+function ladder(b,a){let s='';for(let k=1;k*b<=a+b&&k<=12;k++)s+=`${b}·${k}=${b*k}${k*b>a?' (katta!)':''}, `;return s.replace(/, $/,'')}
+function gen(){
+  let a,b,type='div';
+  do{
+    if(G.lv==='e'){b=rnd(2,5);a=rnd(b+1,39)}
+    else if(G.lv==='m'){b=rnd(6,9);a=rnd(30,99)}
+    else{b=rnd(3,9);a=rnd(40,99);type=Math.random()<.45?'rev':'div'}
+  }while(a%b===0&&G.lv!=='e');
+  return {a,b,type,q:Math.floor(a/b),r:a%b};
+}
+function gNext(){
+  G.q=gen();G.tries=0;const q=G.q;
+  $('#gN').textContent=G.n;$('#gBar').style.width=((G.n-1)*10)+'%';
+  $('#gI1').value='';$('#gI2').value='';
+  if(q.type==='div'){
+    $('#gQ').className='q';$('#gQ').textContent=`${q.a} : ${q.b}`;
+    $('#l2').style.display='';$('#t1').textContent='bo‘linma';
+  }else{
+    $('#gQ').className='q s';$('#gQ').innerHTML=`Bo‘luvchi <b>${q.b}</b>, bo‘linma <b>${q.q}</b>, qoldiq <b>${q.r}</b>.<br>Bo‘linuvchi qaysi son?`;
+    $('#l2').style.display='none';$('#t1').textContent='bo‘linuvchi';
+  }
+  const m=$('#gMsg');m.className='msg';m.textContent='Javobni yozing va «Tekshir»ni bosing';
+}
+function gStart(){G.score=0;G.streak=0;G.n=1;$('#gScore').textContent=0;$('#gStreak').textContent=0;$('#gMain').style.display='';$('#gRes').style.display='none';gNext()}
+function gAdvance(){if(G.n>=10){gEnd();return}G.n++;gNext()}
+function gEnd(){
+  $('#gBar').style.width='100%';$('#gMain').style.display='none';
+  const r=$('#gRes');r.style.display='';
+  const s=G.score>=150?3:G.score>=90?2:1;
+  r.innerHTML=`<div class="st">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><h2>${s===3?'Qoldiq ustasi! 🏆':s===2?'Juda yaxshi! 💪':'Yaxshi boshlanish! 🌱'}</h2><p>Ball: <b>${G.score}</b></p><button class="btn g" id="gAgain">🔁 Qayta o‘ynash</button>`;
+  $('#gAgain').onclick=gStart;if(s>1)confetti(40);
+}
+function solText(q){return q.type==='div'?`${q.b}·${q.q} = ${q.b*q.q}; ${q.a} − ${q.b*q.q} = ${q.r}. Javob: ${q.q} (qoldiq ${q.r})`:`${q.b}·${q.q} + ${q.r} = ${q.a}`}
+function gCheck(){
+  const q=G.q,v1=$('#gI1').value,v2=$('#gI2').value,m=$('#gMsg');
+  if(v1===''||(q.type==='div'&&v2===''))return;
+  const ok=q.type==='div'?(+v1===q.q&&+v2===q.r):(+v1===q.a);
+  if(ok){
+    G.streak++;G.score+=10+Math.min(G.streak-1,5)*2;
+    $('#gScore').textContent=G.score;$('#gStreak').textContent=G.streak;
+    m.className='msg ok';m.innerHTML='🎉 To‘g‘ri! '+(G.streak>2?'🔥 Seriya '+G.streak+'!':'Barakalla!')+'<br><span style="font-size:13px;font-weight:600">'+solText(q)+'</span>';confetti(12);
+    setTimeout(gAdvance,1500);
+  }else{
+    G.streak=0;G.tries++;$('#gStreak').textContent=0;m.className='msg bad';void m.offsetWidth;
+    if(G.tries>=2){m.innerHTML='Yo‘q 😕 To‘g‘ri yechim:<br>'+solText(q);setTimeout(gAdvance,3200)}
+    else m.innerHTML='Yo‘q, yana urinib ko‘ring! 💡<br><span style="font-size:13px;font-weight:600">'+(q.type==='div'?ladder(q.b,q.a):'bo‘linuvchi = bo‘luvchi · bo‘linma + qoldiq')+'</span>';
+  }
+}
+$('#gOk').onclick=gCheck;
+[$('#gI1'),$('#gI2')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')gCheck()}));
+$('#gHint').onclick=()=>{const q=G.q,m=$('#gMsg');m.className='msg';m.innerHTML='💡 '+(q.type==='div'?`${q.b} ning jadvali: ${ladder(q.b,q.a)}<br><span style="font-size:13px">${q.a} dan kichik eng kattasini toping, keyin ayiring.</span>`:'Bo‘linuvchi = bo‘luvchi · bo‘linma + qoldiq')};
+$('#gSkip').onclick=()=>{G.streak=0;$('#gStreak').textContent=0;gAdvance()};
+$$('#lv button').forEach(b=>b.onclick=()=>{$$('#lv button').forEach(x=>x.classList.toggle('on',x===b));G.lv=b.dataset.l;gStart()});
+gStart();
+
+/* ===== 4. MASALALAR ===== */
+function card(c,emoji,q,steps,hooks,viz){
+  const d=document.createElement('div');d.className='card type';d.style.setProperty('--c',c);
+  d.innerHTML=`<div class="top"><div style="font-size:32px">${emoji}</div><div style="flex:1;font-weight:700;font-size:14.5px;line-height:1.4">${q}</div><div class="mys">?</div></div>${viz||''}<div class="sv"></div>`;
+  $('#story').appendChild(d);
+  const m=d.querySelector('.mys');
+  const h2={onStep:(i)=>hooks.onStep&&hooks.onStep(i,d),onReset:()=>{m.textContent='?';m.classList.remove('spin');hooks.onReset&&hooks.onReset(d)},onDone:()=>{m.textContent=hooks.ans;m.classList.add('spin');confetti(14)}};
+  stepper(d.querySelector('.sv'),steps,h2);
+}
+// murvat
+(()=>{
+  let dotsHtml='<div class="mv">';for(let i=0;i<50;i++)dotsHtml+='<span>🔩</span>';dotsHtml+='</div>';
+  card('#ffa41b','🧸','Bitta o‘yinchoq uchun 6 ta murvat kerak. Agar ustada 50 ta murvat bo‘lsa, 3 ta o‘yinchoq yig‘ilgandan keyin unda nechta murvat qoladi?',[
+    ['Berilgan','Murvat: 50 ta. 1 o‘yinchoqqa: 6 ta. O‘yinchoq: 3 ta.'],
+    ['1-amal','3 ta o‘yinchoqqa ketadi: 6 · 3 = <b>18</b> ta murvat'],
+    ['2-amal','Qoldi: 50 − 18 = <b>32</b> ta murvat'],
+    ['Javob','Ustada <b>32 ta</b> murvat qoladi.']
+  ],{
+    ans:32,
+    onStep(i,d){const s=d.querySelectorAll('.mv span');
+      if(i===1)s.forEach((e,k)=>{if(k<18){e.classList.add('used','u'+Math.floor(k/6))}});
+      if(i===2)s.forEach((e,k)=>{if(k>=18)e.classList.add('left')})},
+    onReset(d){d.querySelectorAll('.mv span').forEach(e=>e.className='')}
+  },dotsHtml);
+})();
+// sxemalar
+function scheme(label,known,knownLeft,total,unk,eqHtml,calc,check,ans){
+  const wk=known/total*100,wu=100-wk;
+  const bar=`<div class="scheme"><div class="sbar">${knownLeft?`<div class="k" style="width:${wk}%">${known}</div><div class="u" style="width:${wu}%">${unk}</div>`:`<div class="u" style="width:${wu}%">${unk}</div><div class="k" style="width:${wk}%">${known}</div>`}</div><div class="stot">${total}</div></div>`;
+  card('#3aa8ff','📐',label,[
+    ['Sxema',`Bo‘laklar yig‘indisi butunga teng: <b>${eqHtml}</b>`],
+    ['Qoida','Noma‘lum qo‘shiluvchi = yig‘indi − ma‘lum qo‘shiluvchi'],
+    ['Hisob',calc],['Tekshirish',check]
+  ],{ans,
+    onStep(i,d){if(i===2){const u=d.querySelector('.sbar .u');u.textContent=ans;u.classList.add('done')}},
+    onReset(d){const u=d.querySelector('.sbar .u');u.textContent=unk;u.classList.remove('done')}
+  },bar);
+}
+scheme('4-topshiriq. Sxema bo‘yicha tenglama yozing va uni yeching (1-sxema).',2118,false,4852,'x','x + 2118 = 4852','x = 4852 − 2118 = <b>2734</b>','2734 + 2118 = 4852 ✓',2734);
+scheme('4-topshiriq. Sxema bo‘yicha tenglama yozing va uni yeching (2-sxema).',3783,true,5107,'y','3783 + y = 5107','y = 5107 − 3783 = <b>1324</b>','3783 + 1324 = 5107 ✓',1324);
+
+const mkFlip=(box,list)=>list.forEach(([a,b])=>{
+  const q=Math.floor(a/b),r=a%b;
+  const f=document.createElement('div');f.className='flip';
+  f.innerHTML=`<div class="in"><div class="face2 fr">${a} : ${b}</div><div class="face2 bk">${q} (qoldiq ${r})<small>${b}·${q}=${b*q}; ${a}−${b*q}=${r}</small></div></div>`;
+  f.onclick=()=>f.classList.toggle('on');$(box).appendChild(f);
+});
+mkFlip('#f2',[[73,8],[96,9],[58,7],[64,6],[21,5]]);
+mkFlip('#f10',[[48,7],[37,6],[71,7],[95,9],[63,8],[32,5]]);
+let allOn=false;$('#flipAll').onclick=()=>{allOn=!allOn;$$('.flip').forEach(f=>f.classList.toggle('on',allOn))};
+
+/* ===== 5. KUB YOYILMASI ===== */
+(()=>{
+  const S=56,P=10,cells=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]];
+  const col=['#ff9a3c','#ff5d73','#6c4cf1','#2ecc9a','#3aa8ff','#b44fe0'];
+  const svg=$('#net');svg.setAttribute('viewBox',`0 0 ${4*S+2*P} ${3*S+2*P}`);
+  const cnt={},segs={};
+  const add=(k,x1,y1,x2,y2)=>{cnt[k]=(cnt[k]||0)+1;segs[k]=[x1,y1,x2,y2]};
+  cells.forEach(([x,y])=>{add(`h${x},${y}`,x,y,x+1,y);add(`h${x},${y+1}`,x,y+1,x+1,y+1);add(`v${x},${y}`,x,y,x,y+1);add(`v${x+1},${y}`,x+1,y,x+1,y+1)});
+  const px=v=>P+v*S;
+  const gC=svgEl('g',{},svg);
+  const labels=[];
+  cells.forEach(([x,y],i)=>{
+    svgEl('rect',{x:px(x),y:px(y),width:S,height:S,fill:col[i],opacity:.9,stroke:'#fff','stroke-width':1},gC);
+    const t=svgEl('text',{x:px(x)+S/2,y:px(y)+S/2,'text-anchor':'middle','dominant-baseline':'central','font-size':18,'font-weight':900,fill:'#fff'},gC);t.textContent=i+1;labels.push(t);
+  });
+  const gS=svgEl('g',{},svg),gO=svgEl('g',{},svg);
+  const shared=[],outer=[];
+  for(const k in cnt){
+    const [x1,y1,x2,y2]=segs[k];
+    if(cnt[k]===2){shared.push(svgEl('line',{x1:px(x1),y1:px(y1),x2:px(x2),y2:px(y2),stroke:'#ffe08a','stroke-width':5,'stroke-dasharray':'5 4','stroke-linecap':'round',opacity:0,style:'transition:opacity .5s'},gS))}
+    else outer.push(svgEl('line',{x1:px(x1),y1:px(y1),x2:px(x2),y2:px(y2),stroke:'#ff2d4f','stroke-width':5,'stroke-linecap':'round',opacity:0,style:'transition:opacity .25s'},gO));
+  }
+  let tm=null;
+  const reset=()=>{clearTimeout(tm);shared.forEach(l=>l.setAttribute('opacity',0));outer.forEach(l=>l.setAttribute('opacity',0));labels.forEach((t,i)=>t.textContent=i+1);$('#edgeCnt').textContent='';gC.style.opacity=1};
+  stepper($('#netSteps'),[
+    ['1-qadam','Shaklda <b>6</b> ta kvadrat. Har birining 4 ta tomoni bor: 6 · 4 = <b>24</b> ta tomon.'],
+    ['2-qadam',`Kvadratlar yopishgan joylarda <b>${shared.length}</b> juft tomon ichkarida qoladi: ${shared.length} · 2 = <b>${shared.length*2}</b> ta tomon perimetrga kirmaydi.`],
+    ['3-qadam',`Tashqi tomonlar: 24 − ${shared.length*2} = <b>${outer.length}</b> ta.`],
+    ['4-qadam',`Perimetr 84 sm, tashqi tomon ${outer.length} ta. Bitta tomon: 84 : ${outer.length} = <b>6</b> sm.`],
+    ['Javob','Bitta kvadratning perimetri: 6 · 4 = <b>24 sm</b> 🎉']
+  ],{
+    onStep(i){
+      if(i===1)shared.forEach(l=>l.setAttribute('opacity',1));
+      if(i===2){let n=0;(function t(){if(n>=outer.length)return;outer[n].setAttribute('opacity',1);n++;$('#edgeCnt').textContent=`Tashqi tomonlar: ${n}`;tm=setTimeout(t,170)})()}
+      if(i===3)labels.forEach(t=>t.textContent='6 sm'),labels.forEach(t=>t.setAttribute('font-size',13));
+      if(i===4){labels.forEach(t=>t.textContent='24');confetti(30)}
+    },
+    onReset(){reset();labels.forEach(t=>t.setAttribute('font-size',18))}
+  });
+  // 3D
+  let folded=false;
+  $('#foldBtn').onclick=()=>{
+    folded=!folded;$('#stage').classList.toggle('folded',folded);
+    $('#foldBtn').textContent=folded?'📄 Yoyib ko‘rsat':'🧊 Kubga yig‘';
+    $('#cubeMsg').textContent=folded?'Kub tayyor! 6 ta yoq, hammasi teng kvadrat. Yoqning tomoni 6 sm.':'Kvadratlar tekis yotibdi';
+    if(folded)setTimeout(()=>confetti(14),1900);
+  };
+})();
+</script>
+</body>
+</html>
