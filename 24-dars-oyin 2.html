@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematik shahar: 24-dars</title>
+<style>
+:root{--bg:#FBFBF8;--ink:#17332E;--g:#1F6F5F;--o:#C2410C;--y:#E8A33D;--lt:#EEF4F1;--pe:#FBEBDD;--bd:#C9D3CD;--bl:#2563a8;--rd:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:18px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+header{background:var(--g);color:#fff;border-radius:18px;padding:16px 16px 14px;margin-bottom:12px}
+header h1{margin:0 0 8px;font-size:26px;line-height:1.15}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{background:rgba(255,255,255,.18);border-radius:20px;padding:5px 11px;font-size:14px;font-weight:700}
+.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 8px;font-weight:700}
+.score{background:var(--y);color:#3b2a00;padding:6px 14px;border-radius:20px}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:14px}
+.map button{font:700 19px Arial;padding:11px 0;border-radius:12px;border:2px solid var(--bd);background:#fff;color:var(--ink);position:relative}
+.map button.cur{border-color:var(--o);background:var(--pe)}
+.map button.done{background:var(--g);color:#fff;border-color:var(--g)}
+.map button.done.cur{outline:3px solid var(--o)}
+.card{background:#fff;border:2px solid var(--bd);border-radius:18px;padding:16px}
+.card h2{margin:0 0 4px;font-size:15px;color:var(--o);letter-spacing:.04em;text-transform:uppercase}
+.q{font-size:21px;line-height:1.35;margin:6px 0 14px;font-weight:700}
+.btn{font:700 18px Arial;border:0;border-radius:12px;padding:13px 18px;background:var(--g);color:#fff;margin:4px 6px 4px 0}
+.btn.o{background:var(--o)}.btn.l{background:var(--lt);color:var(--ink);border:2px solid var(--bd)}
+.btn:disabled{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:700 22px Arial;min-width:62px;padding:10px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--lt);color:var(--ink)}
+.chip.sel{border-color:var(--o);background:var(--pe)}
+.chip.ok{background:var(--g);color:#fff;border-color:var(--g)}
+.chip.odd{background:var(--bl);color:#fff;border-color:var(--bl)}
+.chip.even{background:var(--rd);color:#fff;border-color:var(--rd)}
+.steps{margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.step{background:var(--lt);border-left:6px solid var(--g);border-radius:10px;padding:10px 12px;font-size:19px;line-height:1.4;animation:pop .35s}
+.step.last{background:var(--pe);border-color:var(--o);font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.row label{font-weight:700}
+input[type=number]{font:700 22px Arial;width:92px;padding:9px;border-radius:10px;border:2px solid var(--bd);background:#fff;color:var(--ink)}
+input.good{border-color:var(--g);background:#e4f3ec}
+input.bad{border-color:var(--rd);background:#fde8e8}
+.msg{min-height:26px;font-weight:700;margin:6px 0}
+.msg.ok{color:var(--g)}.msg.no{color:var(--rd)}
+.towels{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;min-height:60px}
+.stack{background:var(--pe);border:2px dashed var(--o);border-radius:12px;padding:6px 8px;display:flex;flex-direction:column-reverse;gap:2px;animation:pop .35s}
+.stack i{display:block;width:44px;height:10px;border-radius:3px}
+.left{display:flex;gap:2px;flex-direction:column-reverse;border:2px dashed var(--bd);border-radius:12px;padding:6px 8px}
+.hours{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.hours button{font:700 17px Arial;padding:10px 0;border-radius:10px;border:2px solid var(--bd);background:var(--lt);color:var(--ink)}
+.hours button.y{background:var(--g);color:#fff;border-color:var(--g)}
+.hours button.n{background:#eee;color:#888}
+.clock{font:700 44px "Courier New",monospace;text-align:center;background:#17332E;color:#7CFFB2;border-radius:14px;padding:10px;margin:8px 0;letter-spacing:.06em}
+.code{display:flex;gap:6px;margin:10px 0}
+.code div{flex:1;text-align:center;background:var(--lt);border:2px solid var(--bd);border-radius:10px;padding:8px 0;font-weight:700}
+.code div b{display:block;font-size:30px;height:36px;color:var(--o)}
+.expr{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0;font-size:20px}
+.expr .l{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;text-align:center;line-height:34px;font-weight:700}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.win{background:var(--y);color:#3b2a00;border-radius:16px;padding:14px;margin-top:14px;text-align:center;font-weight:700;font-size:20px}
+footer{margin-top:22px;text-align:center;font-weight:700;color:var(--g);font-size:16px;line-height:1.5}
+.pill{display:inline-block;background:var(--lt);border-radius:8px;padding:1px 8px}
+@media(max-width:420px){.q{font-size:19px}.map button{font-size:17px}.chip{font-size:20px;min-width:54px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div class="wrap">
+<header>
+<h1>🏙️ Matematik shahar</h1>
+<div class="meta"><span>🎓 3-sinf</span><span>📘 24-dars: O'rganilganlarni takrorlash</span><span>✍️ Muallif: Aziza Amanova (@boshmatematika)</span></div>
+</header>
+<div class="top"><div>Darslik 46–47-betlar · 12 ta topshiriq</div><div class="score">⭐ <span id="sc">0</span>/12</div></div>
+<div class="map" id="map"></div>
+<div class="card" id="card"></div>
+<div class="nav"><button class="btn l" id="prev">← Oldingisi</button><button class="btn l" id="next">Keyingisi →</button></div>
+<div id="win"></div>
+<footer>Muallif: Aziza Amanova / @boshmatematika</footer>
+</div>
+<script>
+var done={},cur=0,ST={};
+function $(s){return document.querySelector(s)}
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function award(i){if(!done[i]){done[i]=1;upd()}}
+function upd(){var n=Object.keys(done).length;$('#sc').textContent=n;
+ document.querySelectorAll('#map button').forEach(function(b,i){b.className=(done[i]?'done ':'')+(i===cur?'cur':'')});
+ $('#win').innerHTML=n===12?'<div class="win">🏆 Barakalla! Siz Matematik shaharning barcha topshiriqlarini bajardingiz!</div>':''}
+function msg(m,t,ok){m.textContent=t;m.className='msg '+(ok?'ok':'no')}
+
+/* qoldiqli bo'lish uchun qadamlar */
+function divSteps(a,b){var q=Math.floor(a/b),r=a-b*q,p=[];
+ for(var k=1;b*k<=a+b&&p.length<12;k++){p.push(b*k);if(b*k>a)break}
+ return [
+ "1-qadam. "+b+" ning jadvali: "+p.join(", ")+". "+a+" dan oshmaydigan eng katta son: <b>"+(b*q)+"</b>.",
+ "2-qadam. "+(b*q)+" = "+b+" · "+q+", demak bo'linma: <b>"+q+"</b>.",
+ "3-qadam. Qoldiq: "+a+" − "+(b*q)+" = <b>"+r+"</b>.",
+ "Tekshirish: "+b+" · "+q+" + "+r+" = "+a+" va "+r+" &lt; "+b+" ✓. Javob: <b>"+a+" : "+b+" = "+q+" (qoldiq "+r+")</b>"]}
+
+var L=[
+{t:'classify',h:'1-topshiriq',q:"Darchalardagi sonlarni 2 ga bo'ling. Qoldiq nechta qoladi? Sonni bosing, so'ng qoldiqni tanlang.",nums:[27,25,24,33,40,9,41,18,6]},
+{t:'solver',h:'2-topshiriq',q:"Qoldiqli bo'lishni bajaring. Misolni tanlang, bo'linma va qoldiqni yozing.",ex:[[19,3],[28,5],[23,7],[65,8],[71,9]]},
+{t:'towels',h:'3-topshiriq',q:"Sartaroshxonada sochiqlar har bir uyumda 6 tadan qilib taxlangan. 27 ta sochiqdan nechta to'liq uyum hosil bo'ladi? Nechta ortiqcha sochiq qoladi?"},
+{t:'solver',h:'4-topshiriq',q:"Namuna bo'yicha qoldiqli bo'ling va tekshiring.",ex:[[65,7],[39,9],[45,6],[30,4]]},
+{t:'steps',h:'5-topshiriq',q:"Uch sartarosh ishlaydi. Birinchisi 180 ta mijoz oldi. Ikkinchisi birinchisidan 2 marta kam mijoz oldi. Uchinchisi birinchi ikkisi birga olgancha mijoz oldi. Uchinchi sartarosh nechta mijoz oldi?",
+ inp:[['Uchinchi sartarosh',270]],steps:["Ikkinchi sartarosh: 180 : 2 = <b>90</b> mijoz.","Birinchi va ikkinchi birga: 180 + 90 = <b>270</b>.","Uchinchi sartarosh ham 270 ta mijoz oldi. Javob: <b>270</b>."]},
+{t:'steps',h:'6-topshiriq',q:"Tenglamalarni yeching: &nbsp; x + 307 = 47 · 8 &nbsp; va &nbsp; 703 − y = 98 : 2",
+ inp:[['x =',69],['y =',654]],steps:["Avval o'ng tomon: 47 · 8 = <b>376</b>.","x = 376 − 307 = <b>69</b>.","Ikkinchisida 98 : 2 = <b>49</b>.","y = 703 − 49 = <b>654</b>."]},
+{t:'cipher',h:'7-topshiriq · Sirli kasb',q:"Ifodalarning qiymatini toping. Har bir son o'z harfini ochadi. Qanday kasb chiqadi?"},
+{t:'steps',h:'8-topshiriq',q:"3 ta soch qisqichi 8700 so'm turadi. 4 ta tasma esa qisqichlar narxidan 900 so'm qimmat (8700 + 900). Qisqich tasmadan necha so'm qimmat?",
+ inp:[["Qisqich qimmat (so'm)",500]],steps:["Bitta qisqich: 8700 : 3 = <b>2900</b> so'm.","4 ta tasma: 8700 + 900 = <b>9600</b> so'm.","Bitta tasma: 9600 : 4 = <b>2400</b> so'm.","Farq: 2900 − 2400 = <b>500</b>. Qisqich 500 so'm qimmat."]},
+{t:'steps',h:'9-topshiriq · Sirli sonlar',q:"Bo'linuvchini toping: &nbsp; x : 8 = 24 (qoldiq 3), &nbsp; y : 7 = 13 (qoldiq 5), &nbsp; t : 9 = 42 (qoldiq yo'q).",
+ inp:[['x =',195],['y =',96],['t =',378]],steps:["Qoidasi: bo'linuvchi = bo'luvchi · bo'linma + qoldiq.","x = 8 · 24 + 3 = 192 + 3 = <b>195</b>.","y = 7 · 13 + 5 = 91 + 5 = <b>96</b>.","t = 9 · 42 = <b>378</b> (qoldiq yo'q)."]},
+{t:'clock',h:'10-topshiriq · Elektron soat',q:"Elektron soat 13:31 ni ko'rsatdi. U chapdan ham, o'ngdan ham bir xil o'qiladi. Bir sutkada soat bunday vaqtni necha marta ko'rsatadi? Soatni bosib qidiring."},
+{t:'solver',h:'11-topshiriq',q:"Qoldiqli bo'lishni bajaring va tekshiring.",ex:[[35,4],[42,5],[74,8],[40,7],[93,9],[21,2],[58,6],[26,3]]},
+{t:'steps',h:'12-topshiriq',q:"Jasur kitobni 40 daqiqada o'qidi. Sarvar 15 daqiqa ko'proq vaqt sarfladi. Ikkalasi jami necha daqiqa o'qidi?",
+ inp:[['Jami (daqiqa)',95]],steps:["Sarvar: 40 + 15 = <b>55</b> daqiqa.","Ikkalasi birga: 40 + 55 = <b>95</b> daqiqa.","Javob: <b>95 daqiqa</b>."]}
+];
+
+function render(){
+ var c=$('#card');c.innerHTML='';var l=L[cur];
+ c.appendChild(el('<h2>'+l.h+'</h2>'));
+ c.appendChild(el('<div class="q">'+l.q+'</div>'));
+ ST[cur]=ST[cur]||{};
+ R[l.t](c,l,ST[cur],cur);
+ upd();
+}
+function checkInputs(list,vals,m,i){
+ var ok=true;list.forEach(function(inp,k){var v=parseInt(inp.value,10);var g=v===vals[k];inp.className=isNaN(v)?'':(g?'good':'bad');if(!g)ok=false});
+ if(ok){msg(m,'✅ To‘g‘ri! Barakalla!',true);award(i)}else msg(m,'Yana bir urinib ko‘ring. Kerak bo‘lsa, “Qadamlar” tugmasini bosing.',false);
+ return ok}
+
+var R={
+classify:function(c,l,s,i){
+ s.d=s.d||{};s.sel=null;
+ var ch=el('<div class="chips"></div>');c.appendChild(ch);
+ var ask=el('<div class="row"></div>');c.appendChild(ask);
+ var m=el('<div class="msg"></div>');c.appendChild(m);
+ function draw(){ch.innerHTML='';l.nums.forEach(function(n){
+  var b=el('<button class="chip">'+n+'</button>');
+  if(s.d[n]!==undefined)b.className='chip '+(n%2?'odd':'even');
+  else if(s.sel===n)b.className='chip sel';
+  b.onclick=function(){if(s.d[n]!==undefined)return;s.sel=n;draw();drawAsk();msg(m,n+' : 2 = ? (qoldiq)',true)};ch.appendChild(b)});}
+ function drawAsk(){ask.innerHTML='';if(s.sel===null)return;[0,1].forEach(function(r){
+  var b=el('<button class="btn '+(r?'':'o')+'">Qoldiq '+r+'</button>');
+  b.onclick=function(){var n=s.sel;var t=n%2;
+   if(r===t){s.d[n]=r;s.sel=null;msg(m,n+' : 2 = '+Math.floor(n/2)+' (qoldiq '+t+') — '+(t?'toq son':'juft son'),true);draw();drawAsk();
+    if(Object.keys(s.d).length===l.nums.length){msg(m,'✅ Hammasi to‘g‘ri! Ko‘k darchalar: qoldiq 1 — toq sonlar. Qizil darchalar: qoldiq 0 — juft sonlar.',true);award(i)}}
+   else msg(m,'Qayta hisoblang: '+n+' ni 2 tadan guruhlang, nechta ortib qoladi?',false)};ask.appendChild(b)})}
+ draw();drawAsk();
+ if(s.d&&Object.keys(s.d).length===l.nums.length)msg(m,'✅ Ko‘k: qoldiq 1 (toq). Qizil: qoldiq 0 (juft).',true);
+},
+solver:function(c,l,s,i){
+ s.ok=s.ok||{};s.k=s.k||0;s.n=s.n||0;
+ var ch=el('<div class="chips"></div>');c.appendChild(ch);
+ var box=el('<div></div>');c.appendChild(box);
+ function pick(k){s.k=k;s.n=0;draw()}
+ function draw(){
+  ch.innerHTML='';l.ex.forEach(function(e,k){var b=el('<button class="chip'+(s.ok[k]?' ok':(k===s.k?' sel':''))+'">'+e[0]+' : '+e[1]+'</button>');b.onclick=function(){pick(k)};ch.appendChild(b)});
+  var a=l.ex[s.k][0],b=l.ex[s.k][1],q=Math.floor(a/b),r=a-b*q,st=divSteps(a,b);
+  box.innerHTML='<div class="q" style="font-size:30px">'+a+' : '+b+' = ?</div><div class="row"><label>Bo‘linma</label><input type="number" id="iq" inputmode="numeric"><label>Qoldiq</label><input type="number" id="ir" inputmode="numeric"></div><div><button class="btn o" id="ck">Tekshirish</button><button class="btn l" id="hs">Qadamlar ▶</button></div><div class="steps" id="sl"></div><div class="msg" id="m"></div>';
+  var sl=box.querySelector('#sl'),m=box.querySelector('#m');
+  for(var j=0;j<s.n;j++)sl.appendChild(el('<div class="step'+(j===3?' last':'')+'">'+st[j]+'</div>'));
+  box.querySelector('#hs').onclick=function(){if(s.n<4){sl.appendChild(el('<div class="step'+(s.n===3?' last':'')+'">'+st[s.n]+'</div>'));s.n++;if(s.n===4)this.disabled=true}};
+  if(s.n>=4)box.querySelector('#hs').disabled=true;
+  box.querySelector('#ck').onclick=function(){var iq=box.querySelector('#iq'),ir=box.querySelector('#ir');
+   var ok=parseInt(iq.value,10)===q&&parseInt(ir.value,10)===r;iq.className=parseInt(iq.value,10)===q?'good':'bad';ir.className=parseInt(ir.value,10)===r?'good':'bad';
+   if(ok){s.ok[s.k]=1;msg(m,'✅ To‘g‘ri! '+a+' : '+b+' = '+q+' (qoldiq '+r+')',true);ch.querySelectorAll('.chip')[s.k].className='chip ok';
+    if(Object.keys(s.ok).length===l.ex.length){award(i);msg(m,'🌟 Hamma misol to‘g‘ri! Qoldiq har doim bo‘luvchidan kichik.',true)}
+    else{var nx=-1;for(var z=0;z<l.ex.length;z++)if(!s.ok[z]){nx=z;break}m.innerHTML+=' <button class="btn l" id="nx">Keyingi misol →</button>';m.querySelector('#nx').onclick=function(){pick(nx)}}}
+   else msg(m,'Qoldiq bo‘luvchidan kichik bo‘lishi kerak. “Qadamlar” tugmasi yordam beradi.',false)};
+ }
+ draw();upd();
+},
+towels:function(c,l,s,i){
+ s.n=s.n||0;var colors=['#f4a259','#4cc3e0','#4caf50','#fff','#f48fb1','#3f6fc4'];
+ var area=el('<div class="towels"></div>');c.appendChild(area);
+ var b=el('<button class="btn o">+ 6 ta sochiqni uyum qil</button>');c.appendChild(b);
+ var m=el('<div class="msg"></div>');c.appendChild(m);
+ var row=el('<div class="row"><label>To‘liq uyum</label><input type="number" id="a1" inputmode="numeric"><label>Ortiqcha</label><input type="number" id="a2" inputmode="numeric"></div>');c.appendChild(row);
+ var ck=el('<button class="btn">Tekshirish</button>');c.appendChild(ck);
+ var m2=el('<div class="msg"></div>');c.appendChild(m2);
+ function draw(){area.innerHTML='';for(var k=0;k<s.n;k++){var st=el('<div class="stack"></div>');for(var z=0;z<6;z++)st.appendChild(el('<i style="background:'+colors[z]+';border:1px solid #bbb"></i>'));area.appendChild(st)}
+  var rest=27-6*s.n;var lf=el('<div class="left"></div>');for(var z=0;z<rest;z++)lf.appendChild(el('<i style="display:block;width:44px;height:6px;border-radius:3px;background:#d9a066"></i>'));
+  if(rest>0&&rest<=8)area.appendChild(lf);
+  if(rest<6){b.disabled=true;msg(m,'Qolgan sochiq: '+rest+' ta. 6 tadan kam, yana uyum bo‘lmaydi.',true)}else{b.disabled=false;msg(m,'27 − '+(6*s.n)+' = '+rest+' ta sochiq qoldi.',true)}}
+ b.onclick=function(){if(27-6*s.n>=6){s.n++;draw()}};
+ ck.onclick=function(){var ins=row.querySelectorAll('input');var ok=checkInputs([ins[0],ins[1]],[4,3],m2,i);if(ok)m2.textContent='✅ 27 : 6 = 4 (qoldiq 3). Tekshirish: 6 · 4 + 3 = 27.'};
+ draw();
+},
+steps:function(c,l,s,i){
+ s.n=s.n||0;
+ var row=el('<div class="row"></div>');c.appendChild(row);var ins=[];
+ l.inp.forEach(function(p){row.appendChild(el('<label>'+p[0]+'</label>'));var x=el('<input type="number" inputmode="numeric">');row.appendChild(x);ins.push(x)});
+ var bt=el('<div></div>');c.appendChild(bt);
+ var ck=el('<button class="btn o">Tekshirish</button>'),hs=el('<button class="btn l">Qadamlar ▶</button>'),rs=el('<button class="btn l">↺</button>');
+ bt.appendChild(ck);bt.appendChild(hs);
+ var m=el('<div class="msg"></div>');c.appendChild(m);
+ var sl=el('<div class="steps"></div>');c.appendChild(sl);
+ function shw(k){sl.appendChild(el('<div class="step'+(k===l.steps.length-1?' last':'')+'">'+l.steps[k]+'</div>'))}
+ for(var k=0;k<s.n;k++)shw(k);
+ if(s.n>=l.steps.length)hs.disabled=true;
+ hs.onclick=function(){if(s.n<l.steps.length){shw(s.n);s.n++;if(s.n>=l.steps.length)hs.disabled=true}};
+ ck.onclick=function(){checkInputs(ins,l.inp.map(function(p){return p[1]}),m,i)};
+},
+cipher:function(c,l,s,i){
+ var ex=[['I','(234 + 166) : 20',20],['S','(5020 − 4995) · 3',75],['L','(2167 − 2153) · 6',84],['T','6000 : (118 + 82)',30]];
+ var order=[75,30,20,84,20,75,30];s.ok=s.ok||{};
+ var code=el('<div class="code"></div>');
+ var list=el('<div></div>');
+ function drawCode(){code.innerHTML='';order.forEach(function(v){var k=ex.findIndex(function(e){return e[2]===v});code.appendChild(el('<div><b>'+(s.ok[k]?ex[k][0]:'?')+'</b>'+v+'</div>'))});}
+ ex.forEach(function(e,k){var r=el('<div class="expr"><span class="l">'+e[0]+'</span><span>'+e[1]+' =</span></div>');var x=el('<input type="number" inputmode="numeric">');var b=el('<button class="btn l">✓</button>');
+  b.onclick=function(){var v=parseInt(x.value,10);if(v===e[2]){s.ok[k]=1;x.className='good';drawCode();if(Object.keys(s.ok).length===4){award(i);msg(m,'✅ Kasb: STILIST! Kiyimni to‘g‘ri tanlashda yordam beradi.',true)}else msg(m,'To‘g‘ri!',true)}else{x.className='bad';msg(m,'Avval qavs ichini hisoblang.',false)}};
+  if(s.ok[k]){x.value=e[2];x.className='good'}
+  r.appendChild(x);r.appendChild(b);list.appendChild(r)});
+ c.appendChild(list);c.appendChild(code);
+ var m=el('<div class="msg"></div>');c.appendChild(m);drawCode();
+ if(Object.keys(s.ok).length===4)msg(m,'✅ Kasb: STILIST!',true);
+},
+clock:function(c,l,s,i){
+ s.f=s.f||{};
+ var disp=el('<div class="clock">--:--</div>');c.appendChild(disp);
+ var g=el('<div class="hours"></div>');c.appendChild(g);
+ var m=el('<div class="msg"></div>');c.appendChild(m);
+ var cnt=el('<div style="font-weight:700;margin:4px 0">Topilgan vaqtlar: <span class="pill" id="cn">0</span></div>');c.appendChild(cnt);
+ function pal(h){var t=(h<10?'0'+h:''+h);var mm=parseInt(t.split('').reverse().join(''),10);return mm<60?t+':'+t.split('').reverse().join(''):null}
+ function draw(){g.innerHTML='';for(var h=0;h<24;h++)(function(h){var t=h<10?'0'+h:''+h;var b=el('<button>'+t+'</button>');
+  if(s.f[h]===1)b.className='y';else if(s.f[h]===0)b.className='n';
+  b.onclick=function(){var p=pal(h);if(p){s.f[h]=1;disp.textContent=p;msg(m,'✅ '+p+' — chapdan ham, o‘ngdan ham bir xil.',true)}else{s.f[h]=0;disp.textContent=t+':??';msg(m,t+' soatda bunday vaqt yo‘q: minut 60 dan oshib ketadi.',false)}draw()};g.appendChild(b)})(h);
+  cnt.querySelector('#cn').textContent=Object.keys(s.f).filter(function(k){return s.f[k]===1}).length}
+ draw();
+ var row=el('<div class="row"><label>Jami necha marta?</label><input type="number" inputmode="numeric"></div>');c.appendChild(row);
+ var ck=el('<button class="btn o">Tekshirish</button>');c.appendChild(ck);var m2=el('<div class="msg"></div>');c.appendChild(m2);
+ ck.onclick=function(){var ok=checkInputs([row.querySelector('input')],[16],m2,i);if(ok)m2.textContent='✅ 16 marta: 00:00, 01:10, 02:20, 03:30, 04:40, 05:50, 10:01, 11:11, 12:21, 13:31, 14:41, 15:51, 20:02, 21:12, 22:22, 23:32.'}
+}
+};
+$('#prev').onclick=function(){cur=(cur+11)%12;render()};
+$('#next').onclick=function(){cur=(cur+1)%12;render()};
+var map=$('#map');for(var k=0;k<12;k++)(function(k){var b=el('<button>'+(k+1)+'</button>');b.onclick=function(){cur=k;render()};map.appendChild(b)})(k);
+render();
+</script></body></html>
